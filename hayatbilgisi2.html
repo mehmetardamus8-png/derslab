@@ -25,8 +25,8 @@ h2{text-align:center;color:#20965c}
 .answer:hover{background:#eaf8ef}
 .answer:disabled{cursor:default;opacity:1}
 #result{font-weight:bold;margin-top:12px}
-.backbtn{background:#20965c;color:white;border:0;padding:13px 20px;border-radius:10px;cursor:pointer;font-size:16px;margin-top:15px}
-.nextbtn{background:#20965c;color:white;border:0;padding:13px 20px;border-radius:10px;cursor:pointer;font-size:16px;margin-top:10px;display:none}
+.backbtn,.nextbtn{background:#20965c;color:white;border:0;padding:13px 20px;border-radius:10px;cursor:pointer;font-size:16px;margin-top:15px}
+.nextbtn{display:none}
 #questionNumber{font-weight:bold;color:#20965c}
 footer{text-align:center;padding:25px;color:#68728b}
 </style>
@@ -48,7 +48,6 @@ footer{text-align:center;padding:25px;color:#68728b}
 <div id="lesson">
 <h2 id="lessonTitle"></h2>
 <div id="lessonText"></div>
-
 <div class="question">
 <h3>🎯 Mini Test</h3>
 <p id="questionNumber"></p>
@@ -57,7 +56,6 @@ footer{text-align:center;padding:25px;color:#68728b}
 <p id="result"></p>
 <button class="nextbtn" id="nextButton" onclick="nextQuestion()">Sonraki Soru ➡</button>
 </div>
-
 <button class="backbtn" onclick="backToTopics()">⬅ Konulara Dön</button>
 </div>
 </div>
@@ -68,46 +66,46 @@ footer{text-align:center;padding:25px;color:#68728b}
 const topics=[
 {
 icon:"🏫",title:"Okulumuzda Hayat",
-text:"<p>Okulda arkadaşlarımızla birlikte öğrenir, oyun oynar ve etkinlikler yaparız.</p><div class='example'>📌 Sınıfımızı temiz tutmalıyız.<br>📌 Arkadaşlarımızı dinlemeliyiz.<br>📌 Okul eşyalarına zarar vermemeliyiz.<br>📌 Öğretmenimize ve arkadaşlarımıza saygılı olmalıyız.</div>",
+text:"<p>Okulda arkadaşlarımızla birlikte öğrenir, oyun oynar ve etkinlikler yaparız.</p><div class='example'>📌 Sınıfımızı temiz tutmalıyız.<br>📌 Arkadaşlarımızı dinlemeliyiz.<br>📌 Okul eşyalarına zarar vermemeliyiz.<br>📌 Herkese saygılı olmalıyız.</div>",
 questions:[
 ["Sınıfımızı nasıl kullanmalıyız?",["Kirletmeliyiz","Temiz tutmalıyız","Eşyalara zarar vermeliyiz"],1],
 ["Okulda kime saygılı davranmalıyız?",["Sadece arkadaşlarımıza","Hiç kimseye","Herkese"],2],
 ["Ders sırasında ne yapmalıyız?",["Öğretmenimizi dinlemeliyiz","Bağırmalıyız","Oyun oynamalıyız"],0],
 ["Okul eşyalarına nasıl davranmalıyız?",["Kırmalıyız","Özenli kullanmalıyız","Karalamalıyız"],1],
-["Arkadaşımız konuşurken ne yapmalıyız?",["Sözünü kesmeliyiz","Onunla dalga geçmeliyiz","Onu dinlemeliyiz"],2]
+["Arkadaşımız konuşurken ne yapmalıyız?",["Sözünü kesmeliyiz","Dalga geçmeliyiz","Onu dinlemeliyiz"],2]
 ]
 },
 {
 icon:"🏠",title:"Evimizde Hayat",
-text:"<p>Ailemizle birlikte yaşadığımız evimizde görev ve sorumluluklarımız vardır.</p><div class='example'>🧹 Odamızı düzenli tutabiliriz.<br>🍽️ Sofrayı hazırlamaya yardım edebiliriz.<br>🧸 Oyuncaklarımızı toplamalıyız.<br>❤️ Aile bireylerimize saygılı olmalıyız.</div>",
+text:"<p>Ailemizle yaşadığımız evimizde görev ve sorumluluklarımız vardır.</p><div class='example'>🧹 Odamızı düzenli tutabiliriz.<br>🍽️ Sofrayı hazırlamaya yardım edebiliriz.<br>🧸 Oyuncaklarımızı toplamalıyız.<br>❤️ Ailemize saygılı olmalıyız.</div>",
 questions:[
 ["Evde hangi davranış doğrudur?",["Odamızı toplamak","Eşyaları kırmak","Çöpleri yere atmak"],0],
-["Aile içinde nasıl davranmalıyız?",["Kaba davranmalıyız","Saygılı olmalıyız","Sürekli kavga etmeliyiz"],1],
+["Aile içinde nasıl davranmalıyız?",["Kaba davranmalıyız","Saygılı olmalıyız","Kavga etmeliyiz"],1],
 ["Oyuncaklarımızla oynadıktan sonra ne yapmalıyız?",["Yerde bırakmalıyız","Kaybetmeliyiz","Yerine koymalıyız"],2],
 ["Ev işlerinde nasıl yardımcı olabiliriz?",["Sofrayı hazırlayarak","Eşyaları dağıtarak","Çöpleri yere atarak"],0],
-["Evimizdeki görevlerimizi nasıl yapmalıyız?",["İstemeden","Dikkatlice ve düzenli","Hiç yapmadan"],1]
+["Evimizdeki görevlerimizi nasıl yapmalıyız?",["Hiç yapmadan","Dikkatlice ve düzenli","İstemeden"],1]
 ]
 },
 {
 icon:"🍎",title:"Sağlıklı Hayat",
-text:"<p>Sağlıklı olmak için dengeli beslenmeli, hareket etmeli ve temizliğimize dikkat etmeliyiz.</p><div class='example'>🍎 Meyve ve sebze yemeliyiz.<br>🪥 Dişlerimizi düzenli fırçalamalıyız.<br>💧 Yeterince su içmeliyiz.<br>😴 Düzenli uyumalıyız.</div>",
+text:"<p>Sağlıklı olmak için dengeli beslenmeli, hareket etmeli ve temizliğimize dikkat etmeliyiz.</p><div class='example'>🍎 Meyve ve sebze yemeliyiz.<br>🪥 Dişlerimizi fırçalamalıyız.<br>💧 Yeterince su içmeliyiz.<br>😴 Düzenli uyumalıyız.</div>",
 questions:[
 ["Dişlerimizi neyle temizlemeliyiz?",["Oyuncakla","Diş fırçasıyla","Kalemle"],1],
 ["Hangisi sağlıklı bir besindir?",["Elma","Şekerleme","Cips"],0],
-["Yeterince su içmek neden önemlidir?",["Hiçbir önemi yoktur","Sadece oyun için","Vücudumuzun sağlığı için"],2],
-["Yemeklerden önce ne yapmalıyız?",["Ellerimizi yıkamalıyız","Ayakkabılarımızı çıkarmalıyız","Televizyon izlemeliyiz"],0],
-["Sağlıklı olmak için hangisini yapmalıyız?",["Geç saatlere kadar uyanık kalmak","Düzenli uyumak","Hiç hareket etmemek"],1]
+["Su içmek neden önemlidir?",["Önemi yoktur","Sadece oyun için","Sağlığımız için"],2],
+["Yemeklerden önce ne yapmalıyız?",["Ellerimizi yıkamalıyız","Televizyon izlemeliyiz","Oyun oynamalıyız"],0],
+["Sağlıklı olmak için hangisini yapmalıyız?",["Geç yatmak","Düzenli uyumak","Hiç hareket etmemek"],1]
 ]
 },
 {
 icon:"🛡️",title:"Güvenli Hayat",
-text:"<p>Güvenliğimiz için tehlikeli durumlardan uzak durmalı ve gerektiğinde büyüklerimizden yardım istemeliyiz.</p><div class='example'>⚡ Elektrikli prizlerle oynamamalıyız.<br>🔥 Ateşle oynamamalıyız.<br>🚪 Tanımadığımız kişilere kapıyı açmamalıyız.<br>👨‍👩‍👧 Tehlikeli bir durumda güvendiğimiz bir büyüğe haber vermeliyiz.</div>",
+text:"<p>Güvenliğimiz için tehlikeli durumlardan uzak durmalı ve gerektiğinde büyüklerimizden yardım istemeliyiz.</p><div class='example'>⚡ Prizlerle oynamamalıyız.<br>🔥 Ateşle oynamamalıyız.<br>🚪 Tanımadığımız kişilere kapıyı açmamalıyız.<br>👨‍👩‍👧 Güvendiğimiz büyüklerden yardım istemeliyiz.</div>",
 questions:[
 ["Prizlerle nasıl davranmalıyız?",["İçine cisim sokmalıyız","Oynamamalıyız","Su dökmeliyiz"],1],
-["Tanımadığımız biri kapıyı çalarsa ne yapmalıyız?",["Hemen açmalıyız","Onunla dışarı çıkmalıyız","Kapıyı açmadan bir büyüğümüze haber vermeliyiz"],2],
-["Tehlikeli bir durumla karşılaşırsak ne yapmalıyız?",["Güvendiğimiz bir büyüğe haber vermeliyiz","Saklamalıyız","Tek başımıza çözmeye çalışmalıyız"],0],
+["Tanımadığımız biri kapıyı çalarsa ne yapmalıyız?",["Hemen açmalıyız","Dışarı çıkmalıyız","Bir büyüğümüze haber vermeliyiz"],2],
+["Tehlikeli bir durumda ne yapmalıyız?",["Güvendiğimiz bir büyüğe haber vermeliyiz","Saklamalıyız","Görmezden gelmeliyiz"],0],
 ["Ateşle oynamak nasıl bir davranıştır?",["Eğlenceli","Tehlikeli","Güvenli"],1],
-["İlaçları nasıl kullanmalıyız?",["Canımız istediğinde","Arkadaşımız verince","Yalnızca bir büyüğün gözetiminde"],2]
+["İlaçları nasıl kullanmalıyız?",["Canımız istediğinde","Arkadaşımız verince","Bir büyüğün gözetiminde"],2]
 ]
 },
 {
@@ -117,18 +115,18 @@ questions:[
 ["Çöplerimizi nereye atmalıyız?",["Yere","Denize","Çöp kutusuna"],2],
 ["Suyu nasıl kullanmalıyız?",["Tasarruflu","Boşa harcayarak","Sürekli açık bırakarak"],0],
 ["Ağaçları neden korumalıyız?",["Çevreyi kirletmek için","Doğaya katkı sağladıkları için","Onları kırmak için"],1],
-["Hayvanlara nasıl davranmalıyız?",["Zarar vermeliyiz","Korkutmalıyız","Sevgiyle ve özenle yaklaşmalıyız"],2],
+["Hayvanlara nasıl davranmalıyız?",["Zarar vermeliyiz","Korkutmalıyız","Sevgiyle yaklaşmalıyız"],2],
 ["Doğayı temiz tutmak için ne yapmalıyız?",["Çöpleri yere atmamalıyız","Ağaçları kırmalıyız","Suyu kirletmeliyiz"],0]
 ]
 },
 {
 icon:"🇹🇷",title:"Ülkemizde Hayat",
-text:"<p>Türkiye bizim ülkemizdir. Ülkemizin başkenti Ankara'dır. Bayrağımız kırmızı ve beyazdır.</p><div class='example'>🇹🇷 Bayrağımıza saygı duyarız.<br>🏛️ Başkentimiz Ankara'dır.<br>🤝 Farklı kültürlere ve insanlara saygılı oluruz.</div>",
+text:"<p>Türkiye bizim ülkemizdir. Ülkemizin başkenti Ankara'dır. Bayrağımız kırmızı ve beyazdır.</p><div class='example'>🇹🇷 Bayrağımıza saygı duyarız.<br>🏛️ Başkentimiz Ankara'dır.<br>🤝 Farklı insanlara saygılı oluruz.</div>",
 questions:[
 ["Türkiye'nin başkenti neresidir?",["İstanbul","Ankara","İzmir"],1],
 ["Bayrağımız hangi renklerden oluşur?",["Kırmızı ve beyaz","Mavi ve sarı","Yeşil ve beyaz"],0],
 ["Ülkemizin adı nedir?",["Almanya","Fransa","Türkiye"],2],
-["Ülkemizde farklı insanlara nasıl davranmalıyız?",["Saygılı olmalıyız","Kaba davranmalıyız","Onlarla dalga geçmeliyiz"],0],
+["Farklı insanlara nasıl davranmalıyız?",["Saygılı olmalıyız","Kaba davranmalıyız","Dalga geçmeliyiz"],0],
 ["Bayrağımıza nasıl davranmalıyız?",["Yere atmalıyız","Saygı göstermeliyiz","Yırtmalıyız"],1]
 ]
 },
@@ -136,10 +134,10 @@ questions:[
 icon:"🤝",title:"Yardımlaşma ve Dayanışma",
 text:"<p>İnsanların birbirine destek olması yardımlaşmadır. Birlikte hareket etmek dayanışmayı güçlendirir.</p><div class='example'>📚 Arkadaşımıza derslerinde yardımcı olabiliriz.<br>👵 Yaşlılara destek olabiliriz.<br>❤️ İhtiyaç sahipleriyle paylaşımda bulunabiliriz.</div>",
 questions:[
-["Arkadaşımızın kalemini kaybettiğini görürsek ne yapabiliriz?",["Ona gülebiliriz","Yardımcı olabiliriz","Onu görmezden gelebiliriz"],1],
+["Arkadaşımızın kalemini kaybettiğini görürsek ne yapabiliriz?",["Gülebiliriz","Yardımcı olabiliriz","Görmezden gelebiliriz"],1],
 ["Yardımlaşmak ne demektir?",["Birbirimize destek olmak","Kavga etmek","Eşyaları saklamak"],0],
 ["Yaşlı birine nasıl davranmalıyız?",["Saygısızca","Kaba davranarak","Saygılı ve yardımcı olarak"],2],
-["Bir arkadaşımız üzgünse ne yapabiliriz?",["Onunla dalga geçebiliriz","Onu dinleyip destek olabiliriz","Ondan uzaklaşabiliriz"],1],
+["Bir arkadaşımız üzgünse ne yapabiliriz?",["Dalga geçebiliriz","Onu dinleyip destek olabiliriz","Uzaklaşabiliriz"],1],
 ["Paylaşmak hangi davranışı güçlendirir?",["Bencilliği","Kavgayı","Yardımlaşmayı"],2]
 ]
 },
@@ -150,7 +148,7 @@ questions:[
 ["Karşıdan karşıya nereden geçmeliyiz?",["Yaya geçidinden","Araçların arasından","İstediğimiz yerden"],0],
 ["Kırmızı trafik ışığı ne anlama gelir?",["Geç","Hızlan","Dur"],2],
 ["Araçta yolculuk yaparken ne takmalıyız?",["Şapka","Emniyet kemeri","Güneş gözlüğü"],1],
-["Yolda yürürken nereden yürümeliyiz?",["Taşıt yolundan","Bisiklet yolunun ortasından","Kaldırımdan"],2],
+["Yolda yürürken nereden yürümeliyiz?",["Taşıt yolundan","Yolun ortasından","Kaldırımdan"],2],
 ["Karşıya geçmeden önce ne yapmalıyız?",["Yolu kontrol etmeliyiz","Koşarak geçmeliyiz","Gözlerimizi kapatmalıyız"],0]
 ]
 }
@@ -176,27 +174,20 @@ questionIndex=0;
 score=0;
 document.getElementById("cards").style.display="none";
 document.getElementById("lesson").style.display="block";
-
 const t=topics[i];
 document.getElementById("lessonTitle").textContent=t.icon+" "+t.title;
 document.getElementById("lessonText").innerHTML=t.text;
-
 showQuestion();
 window.scrollTo(0,0);
 }
 
 function showQuestion(){
-const t=topics[currentTopic];
-const q=t.questions[questionIndex];
+const q=topics[currentTopic].questions[questionIndex];
 answered=false;
-
-document.getElementById("questionNumber").textContent=
-"Soru "+(questionIndex+1)+" / 5";
-
+document.getElementById("questionNumber").textContent="Soru "+(questionIndex+1)+" / 5";
 document.getElementById("questionText").textContent=q[0];
 document.getElementById("result").textContent="";
 document.getElementById("nextButton").style.display="none";
-
 const answers=document.getElementById("answers");
 answers.innerHTML="";
 
@@ -204,35 +195,28 @@ q[1].forEach((answer,index)=>{
 const button=document.createElement("button");
 button.className="answer";
 button.textContent=String.fromCharCode(65+index)+") "+answer;
-
 button.onclick=()=>{
 if(answered)return;
 answered=true;
-
 if(index===q[2]){
 score++;
 document.getElementById("result").textContent="🎉 Harika! Doğru cevap!";
 document.getElementById("result").style.color="green";
 }else{
-document.getElementById("result").textContent=
-"🙂 Bu sorunun doğru cevabı: "+q[1][q[2]];
+document.getElementById("result").textContent="🙂 Doğru cevap: "+q[1][q[2]];
 document.getElementById("result").style.color="#d47700";
 }
-
 Array.from(answers.children).forEach(b=>b.disabled=true);
-
 const next=document.getElementById("nextButton");
 next.style.display="inline-block";
 next.textContent=questionIndex===4?"Sonucu Gör 🏆":"Sonraki Soru ➡";
 };
-
 answers.appendChild(button);
 });
 }
 
 function nextQuestion(){
 if(!answered)return;
-
 if(questionIndex<4){
 questionIndex++;
 showQuestion();
@@ -243,11 +227,9 @@ showResult();
 
 function showResult(){
 document.getElementById("questionNumber").textContent="Test Tamamlandı!";
-document.getElementById("questionText").textContent=
-"🎉 "+topics[currentTopic].title+" testini bitirdin!";
+document.getElementById("questionText").textContent="🎉 "+topics[currentTopic].title+" testini bitirdin!";
 document.getElementById("answers").innerHTML="";
-document.getElementById("result").textContent=
-"🏆 Sonucun: 5 soruda "+score+" doğru!";
+document.getElementById("result").textContent="🏆 Sonucun: 5 soruda "+score+" doğru!";
 document.getElementById("result").style.color="#20965c";
 document.getElementById("nextButton").style.display="none";
 }
