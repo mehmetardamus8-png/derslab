@@ -24,9 +24,11 @@ h2{text-align:center;color:#3157d5}
 .question{background:#fff5df;padding:18px;border-radius:14px;margin-top:20px}
 .answer{display:block;width:100%;padding:13px;margin:9px 0;border:2px solid #dce3ff;border-radius:10px;background:white;cursor:pointer;font-size:16px;text-align:left}
 .answer:hover{background:#eef2ff}
+.answer:disabled{cursor:default;opacity:.8}
 #result{font-weight:bold;margin-top:12px}
 .backbtn{background:#3157d5;color:white;border:0;padding:13px 20px;border-radius:10px;cursor:pointer;font-size:16px;margin-top:15px}
 footer{text-align:center;padding:25px;color:#68728b}
+.passage{background:#eef2ff;padding:15px;border-radius:12px;margin:15px 0;line-height:1.7;font-size:17px}
 </style>
 </head>
 <body>
@@ -47,12 +49,21 @@ footer{text-align:center;padding:25px;color:#68728b}
 <div id="lesson">
 <h2 id="lessonTitle"></h2>
 <div id="lessonText"></div>
+
 <div class="question">
 <h3>🎯 Mini Test</h3>
-<p id="questionText"></p>
+<p id="progress"></p>
+<div class="passage" id="passage"></div>
+<h3 id="questionText"></h3>
 <div id="answers"></div>
 <p id="result"></p>
+<button class="backbtn" id="nextButton" style="display:none" onclick="nextQuestion()">Sonraki Soru ➜</button>
+<div id="finalResult" style="display:none">
+<h2 id="score"></h2>
+<p id="resultText"></p>
 </div>
+</div>
+
 <button class="backbtn" onclick="backToTopics()">⬅ Konulara Dön</button>
 </div>
 </div>
@@ -62,68 +73,121 @@ footer{text-align:center;padding:25px;color:#68728b}
 <script>
 const topics = [
 {
-icon:"🔢", title:"Doğal Sayılar",
+icon:"🔢",title:"Doğal Sayılar",
 text:"<p>Doğal sayılar saymak için kullandığımız sayılardır.</p><div class='example'>Örnek: 1, 2, 3, 4, 5, 6...<br>25 sayısı, 2 onluk ve 5 birlikten oluşur.</div><p>Sayıları küçükten büyüğe sıralayabiliriz.</p>",
-q:"Hangisi 35 sayısından büyüktür?",
-a:["28","32","41"],correct:2
+questions:[
+["Sayıları karşılaştırırken büyük olan sayıyı bulabiliriz.","Hangisi 35 sayısından büyüktür?",["28","32","41"],2],
+["42 sayısı 4 onluk ve 2 birlikten oluşur.","42 sayısında kaç birlik vardır?",["2","4","42"],0],
+["Sayıları küçükten büyüğe sıralarken en küçük sayı önce yazılır.","Hangisi en küçük sayıdır?",["56","29","41"],1],
+["68 sayısının onlar basamağında 6 bulunur.","68 sayısının onlar basamağındaki rakam kaçtır?",["8","6","68"],1],
+["70 sayısından sonra 71 gelir. Sayılar birer birer artar.","69 sayısından sonra hangi sayı gelir?",["68","70","71"],1]
+]
 },
 {
 icon:"🚀",title:"Ritmik Sayma",
 text:"<p>Belirli sayılar ekleyerek saymaya ritmik sayma denir.</p><div class='example'>2'şer: 2 - 4 - 6 - 8 - 10<br>5'er: 5 - 10 - 15 - 20<br>10'ar: 10 - 20 - 30 - 40</div>",
-q:"5'er ritmik saymada 15'ten sonra hangi sayı gelir?",
-a:["16","20","25"],correct:1
+questions:[
+["5'er sayarken her defasında 5 ekleriz.","5'er ritmik saymada 15'ten sonra hangi sayı gelir?",["16","20","25"],1],
+["2'şer sayarken sayılar ikişer artar.","2, 4, 6, 8 dizisinden sonra hangi sayı gelir?",["9","10","12"],1],
+["10'ar saymada her adımda 10 eklenir.","30'dan sonra 10'ar sayınca hangi sayı gelir?",["35","40","50"],1],
+["5, 10, 15, 20 şeklinde beşer artan bir dizi vardır.","5'er saymada 20'den önce hangi sayı gelir?",["10","15","25"],1],
+["3'er ritmik saymada sayılar üçer artar.","3, 6, 9 dizisinden sonra hangi sayı gelir?",["10","11","12"],2]
+]
 },
 {
 icon:"🧱",title:"Onluk ve Birlik",
 text:"<p>10 birlik, 1 onluk eder.</p><div class='example'>23 sayısı = 2 onluk + 3 birlik<br>46 sayısı = 4 onluk + 6 birlik</div><p>Bir sayının onlar ve birler basamağını ayırt edebiliriz.</p>",
-q:"57 sayısında kaç onluk vardır?",
-a:["5","7","57"],correct:0
+questions:[
+["57 sayısı 5 onluk ve 7 birlikten oluşur.","57 sayısında kaç onluk vardır?",["5","7","57"],0],
+["34 sayısında 3 onluk ve 4 birlik bulunur.","34 sayısında kaç birlik vardır?",["3","4","34"],1],
+["6 onluk ve 2 birlik bir araya gelince 62 olur.","6 onluk ve 2 birlik hangi sayıyı oluşturur?",["26","60","62"],2],
+["10 birlik bir onluk eder.","20 birlik kaç onluk eder?",["1","2","3"],1],
+["48 sayısında 4 onlar basamağında, 8 birler basamağındadır.","48 sayısının birler basamağındaki rakam kaçtır?",["4","8","48"],1]
+]
 },
 {
 icon:"➕",title:"Toplama İşlemi",
 text:"<p>Toplama, sayıları bir araya getirmektir.</p><div class='example'>🍎 12 elma + 5 elma = 17 elma<br><br>12 + 5 = 17</div><p>Toplama yaparken birlikleri ve onlukları dikkate alırız.</p>",
-q:"24 + 13 işleminin sonucu kaçtır?",
-a:["36","37","38"],correct:1
+questions:[
+["Bir sepette 12 elma, diğerinde 5 elma var. İkisini birleştirelim.","12 + 5 işleminin sonucu kaçtır?",["16","17","18"],1],
+["Ayşe'nin 20 kalemi vardı. 10 kalem daha aldı.","20 + 10 işleminin sonucu kaçtır?",["20","25","30"],2],
+["24 sayısına 13 eklersek toplamı buluruz.","24 + 13 işleminin sonucu kaçtır?",["36","37","38"],1],
+["Bir sınıfta 15 kız ve 12 erkek öğrenci vardır.","15 + 12 kaç eder?",["27","26","28"],0],
+["36 sayısına 4 ekleyince bir sonraki onluğa ulaşırız.","36 + 4 işleminin sonucu kaçtır?",["39","40","41"],1]
+]
 },
 {
 icon:"➖",title:"Çıkarma İşlemi",
 text:"<p>Çıkarma, bir miktardan başka bir miktarı ayırmaktır.</p><div class='example'>🍪 15 kurabiyenin 4 tanesi yenirse:<br>15 - 4 = 11 kurabiye kalır.</div>",
-q:"28 - 6 işleminin sonucu kaçtır?",
-a:["20","22","24"],correct:1
+questions:[
+["28 balonun 6 tanesi uçtu. Geriye kalan balonları bulalım.","28 - 6 işleminin sonucu kaçtır?",["20","22","24"],1],
+["Bir kutuda 30 oyuncak vardı. 10 tanesi alındı.","30 - 10 kaç eder?",["10","20","30"],1],
+["45 sayısından 5 çıkarırsak 40 kalır.","45 - 5 işleminin sonucu kaçtır?",["35","40","45"],1],
+["Bir kitap 26 sayfaydı. 12 sayfası okundu.","26 - 12 kaç eder?",["12","14","16"],1],
+["50 sayısından 20 çıkarıldığında 30 kalır.","50 - 20 işleminin sonucu kaçtır?",["20","30","40"],1]
+]
 },
 {
 icon:"✖️",title:"Çarpmaya Giriş",
 text:"<p>Çarpma, eşit grupları toplamanın kısa yoludur.</p><div class='example'>🍓 3 tabakta 2'şer çilek var.<br>2 + 2 + 2 = 6<br>3 × 2 = 6</div>",
-q:"2 + 2 + 2 + 2 işleminin çarpma şeklinde yazılışı hangisidir?",
-a:["2 × 4","2 + 4","4 - 2"],correct:0
+questions:[
+["4 tabakta 2'şer elma vardır. Toplam elma sayısını bulalım.","2 + 2 + 2 + 2 işleminin sonucu kaçtır?",["6","8","10"],1],
+["3 grup içinde 3'er top bulunuyor.","3 + 3 + 3 işleminin sonucu kaçtır?",["6","9","12"],1],
+["2 tabakta 5'er kurabiye vardır.","5 + 5 işleminin sonucu kaçtır?",["5","10","15"],1],
+["4 tane 2'yi toplamak, 4 × 2 işlemiyle gösterilebilir.","4 × 2 işleminin sonucu kaçtır?",["6","8","10"],1],
+["3 kutunun her birinde 4 kalem vardır.","4 + 4 + 4 işleminin sonucu kaçtır?",["7","12","14"],1]
+]
 },
 {
 icon:"🔺",title:"Geometrik Şekiller",
 text:"<p>Çevremizde birçok geometrik şekil bulunur.</p><div class='example'>🔺 Üçgen: 3 kenarı vardır.<br>🟦 Kare: 4 eşit kenarı vardır.<br>▭ Dikdörtgen: 4 kenarı vardır.<br>⚪ Çember: Köşesi yoktur.</div>",
-q:"Hangi şeklin 3 kenarı vardır?",
-a:["Kare","Üçgen","Dikdörtgen"],correct:1
+questions:[
+["Üçgenin üç kenarı ve üç köşesi vardır.","Hangi şeklin 3 kenarı vardır?",["Kare","Üçgen","Dikdörtgen"],1],
+["Karenin dört kenarı birbirine eşittir.","Karenin kaç kenarı vardır?",["3","4","5"],1],
+["Çemberin köşesi bulunmaz.","Çemberin kaç köşesi vardır?",["0","2","4"],0],
+["Dikdörtgenin karşılıklı kenarları eşittir.","Dikdörtgenin kaç kenarı vardır?",["3","4","5"],1],
+["Küpün yüzleri kare şeklindedir.","Küp hangi tür geometrik cisimdir?",["Geometrik cisim","Düz çizgi","Açı"],0]
+]
 },
 {
 icon:"⏰",title:"Zamanı Ölçme",
 text:"<p>Zamanı saat, gün, hafta, ay ve yıl ile ölçeriz.</p><div class='example'>1 hafta = 7 gün<br>1 yıl = 12 ay<br>1 gün = 24 saat<br>Yarım saat = 30 dakika</div>",
-q:"Bir hafta kaç gündür?",
-a:["5","6","7"],correct:2
+questions:[
+["Bir hafta pazartesiden pazara kadar 7 gündür.","Bir hafta kaç gündür?",["5","6","7"],2],
+["Bir yılda 12 ay bulunur.","Bir yıl kaç aydır?",["10","12","14"],1],
+["Bir gün 24 saatten oluşur.","Bir gün kaç saattir?",["12","24","30"],1],
+["Yarım saat, 60 dakikanın yarısıdır.","Yarım saat kaç dakikadır?",["15","30","45"],1],
+["Bir saat 60 dakikadır.","2 saat kaç dakikadır?",["60","90","120"],2]
+]
 },
 {
 icon:"📏",title:"Uzunluk Ölçme",
 text:"<p>Uzunlukları ölçmek için santimetre (cm) ve metre (m) kullanırız.</p><div class='example'>📏 Kalem: yaklaşık 15 cm<br>🚪 Kapı yüksekliği: yaklaşık 2 m<br>1 metre = 100 santimetre</div>",
-q:"1 metre kaç santimetredir?",
-a:["10","100","1000"],correct:1
+questions:[
+["1 metre 100 santimetreye eşittir.","1 metre kaç santimetredir?",["10","100","1000"],1],
+["Bir kalemin uzunluğu santimetre ile ölçülebilir.","Kalemin uzunluğunu ölçmek için hangisi uygundur?",["Santimetre","Kilogram","Litre"],0],
+["Bir sınıfın uzunluğu metre ile ölçülebilir.","Hangisi daha uzun olabilir?",["Silgi","Sınıf","Kalem"],1],
+["100 santimetre bir metre eder.","200 santimetre kaç metredir?",["1","2","3"],1],
+["Uzunluk ölçerken cetvel kullanabiliriz.","Cetvel neyi ölçmek için kullanılır?",["Zamanı","Uzunluğu","Ağırlığı"],1]
+]
 },
 {
 icon:"💰",title:"Paralarımız",
 text:"<p>Alışverişte Türk lirası ve kuruş kullanırız.</p><div class='example'>💵 1 TL = 100 kuruş<br>2 TL + 5 TL = 7 TL<br>10 TL - 3 TL = 7 TL</div>",
-q:"1 TL kaç kuruştur?",
-a:["10","50","100"],correct:2
+questions:[
+["1 Türk lirası 100 kuruşa eşittir.","1 TL kaç kuruştur?",["10","50","100"],2],
+["Bir kalem 5 TL, bir silgi 3 TL'dir.","İkisi toplam kaç TL eder?",["7","8","9"],1],
+["10 TL'nin 4 TL'si harcanırsa geriye para kalır.","10 - 4 kaç TL eder?",["4","5","6"],2],
+["2 TL ile 5 TL bir araya getirilir.","2 TL + 5 TL kaç TL eder?",["6","7","8"],1],
+["Bir oyuncak 20 TL'dir. 10 TL daha eklenirse toplam para bulunur.","20 TL + 10 TL kaç TL eder?",["25","30","35"],1]
+]
 }
 ];
 
 const cards=document.getElementById("cards");
+let selectedTopic=0;
+let questionIndex=0;
+let correctCount=0;
 
 topics.forEach((t,i)=>{
 const card=document.createElement("div");
@@ -134,38 +198,77 @@ cards.appendChild(card);
 });
 
 function openTopic(i){
+selectedTopic=i;
 const t=topics[i];
-document.getElementById("cards").style.display="none";
+questionIndex=0;
+correctCount=0;
+cards.style.display="none";
 document.getElementById("lesson").style.display="block";
 document.getElementById("lessonTitle").textContent=t.icon+" "+t.title;
 document.getElementById("lessonText").innerHTML=t.text;
-document.getElementById("questionText").textContent=t.q;
+document.getElementById("finalResult").style.display="none";
+document.querySelector(".question").style.display="block";
+showQuestion();
+window.scrollTo(0,0);
+}
+
+function showQuestion(){
+const q=topics[selectedTopic].questions[questionIndex];
+document.getElementById("progress").textContent="Soru "+(questionIndex+1)+" / 5";
+document.getElementById("passage").textContent=q[0];
+document.getElementById("questionText").textContent=q[1];
 document.getElementById("result").textContent="";
+document.getElementById("nextButton").style.display="none";
+
 const answers=document.getElementById("answers");
 answers.innerHTML="";
-t.a.forEach((answer,index)=>{
+q[2].forEach((answer,index)=>{
 const button=document.createElement("button");
 button.className="answer";
 button.textContent=String.fromCharCode(65+index)+") "+answer;
-button.onclick=()=>{
-if(index===t.correct){
+button.onclick=()=>checkAnswer(index);
+answers.appendChild(button);
+});
+}
+
+function checkAnswer(index){
+const q=topics[selectedTopic].questions[questionIndex];
+document.querySelectorAll(".answer").forEach(button=>button.disabled=true);
+
+if(index===q[3]){
+correctCount++;
 document.getElementById("result").textContent="🎉 Harika! Doğru cevap!";
 document.getElementById("result").style.color="green";
 }else{
-document.getElementById("result").textContent="🙂 Tekrar dene! Doğru cevabı bulabilirsin.";
+document.getElementById("result").textContent="🙂 Yanlış cevap. Doğru cevap: "+q[2][q[3]];
 document.getElementById("result").style.color="#d47700";
 }
-};
-answers.appendChild(button);
-});
-window.scrollTo(0,0);
+const next=document.getElementById("nextButton");
+next.textContent=questionIndex===4?"Sonuçları Gör 🎉":"Sonraki Soru ➜";
+next.style.display="inline-block";
+}
+
+function nextQuestion(){
+if(questionIndex<4){
+questionIndex++;
+showQuestion();
+}else{
+showFinalResult();
+}
+}
+
+function showFinalResult(){
+document.querySelector(".question").style.display="none";
+document.getElementById("finalResult").style.display="block";
+document.getElementById("score").textContent="🎉 "+correctCount+" / 5 doğru!";
+document.getElementById("resultText").textContent="Bu testte "+correctCount+" soruyu doğru cevapladın. Harika çalıştın!";
 }
 
 function backToTopics(){
 document.getElementById("lesson").style.display="none";
-document.getElementById("cards").style.display="grid";
+document.querySelector(".question").style.display="block";
+cards.style.display="grid";
 window.scrollTo(0,0);
 }
 </script>
 </body>
-</html>
