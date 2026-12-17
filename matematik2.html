@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DersLab - 2. Sınıf Matematik</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5ff;color:#25304b}
+header{background:linear-gradient(120deg,#3157d5,#7658e8);color:white;text-align:center;padding:35px 15px}
+header h1{font-size:32px;margin:5px}
+header p{font-size:17px}
+.container{max-width:1050px;margin:25px auto;padding:15px}
+.back{display:inline-block;background:white;color:#3157d5;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:bold}
+h2{text-align:center;color:#3157d5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:25px}
+.card{background:white;border-radius:18px;padding:22px;text-align:center;cursor:pointer;border:2px solid transparent;box-shadow:0 4px 12px #0000000c;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#7658e8}
+.emoji{font-size:42px}
+.card h3{color:#3157d5}
+#lesson{display:none;background:white;border-radius:20px;padding:25px;margin-top:25px;box-shadow:0 4px 15px #00000010}
+#lesson h2{text-align:left}
+.example{background:#eef2ff;padding:15px;border-radius:12px;margin:15px 0;font-size:18px}
+.question{background:#fff5df;padding:18px;border-radius:14px;margin-top:20px}
+.answer{display:block;width:100%;padding:13px;margin:9px 0;border:2px solid #dce3ff;border-radius:10px;background:white;cursor:pointer;font-size:16px;text-align:left}
+.answer:hover{background:#eef2ff}
+#result{font-weight:bold;margin-top:12px}
+.backbtn{background:#3157d5;color:white;border:0;padding:13px 20px;border-radius:10px;cursor:pointer;font-size:16px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#68728b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🧮 DersLab Matematik</h1>
+<p>2. Sınıf Matematik Dünyasına Hoş Geldin!</p>
+</header>
+
+<div class="container">
+<a class="back" href="sinif2.html">⬅ Sınıf Sayfasına Dön</a>
+
+<h2>🌈 Matematik Konuları</h2>
+<p style="text-align:center">Öğrenmek istediğin konuya tıkla!</p>
+
+<div class="cards" id="cards"></div>
+
+<div id="lesson">
+<h2 id="lessonTitle"></h2>
+<div id="lessonText"></div>
+<div class="question">
+<h3>🎯 Mini Test</h3>
+<p id="questionText"></p>
+<div id="answers"></div>
+<p id="result"></p>
+</div>
+<button class="backbtn" onclick="backToTopics()">⬅ Konulara Dön</button>
+</div>
+</div>
+
+<footer>© 2026 DersLab — Reklamsız öğrenme 💜</footer>
+
+<script>
+const topics = [
+{
+icon:"🔢", title:"Doğal Sayılar",
+text:"<p>Doğal sayılar saymak için kullandığımız sayılardır.</p><div class='example'>Örnek: 1, 2, 3, 4, 5, 6...<br>25 sayısı, 2 onluk ve 5 birlikten oluşur.</div><p>Sayıları küçükten büyüğe sıralayabiliriz.</p>",
+q:"Hangisi 35 sayısından büyüktür?",
+a:["28","32","41"],correct:2
+},
+{
+icon:"🚀",title:"Ritmik Sayma",
+text:"<p>Belirli sayılar ekleyerek saymaya ritmik sayma denir.</p><div class='example'>2'şer: 2 - 4 - 6 - 8 - 10<br>5'er: 5 - 10 - 15 - 20<br>10'ar: 10 - 20 - 30 - 40</div>",
+q:"5'er ritmik saymada 15'ten sonra hangi sayı gelir?",
+a:["16","20","25"],correct:1
+},
+{
+icon:"🧱",title:"Onluk ve Birlik",
+text:"<p>10 birlik, 1 onluk eder.</p><div class='example'>23 sayısı = 2 onluk + 3 birlik<br>46 sayısı = 4 onluk + 6 birlik</div><p>Bir sayının onlar ve birler basamağını ayırt edebiliriz.</p>",
+q:"57 sayısında kaç onluk vardır?",
+a:["5","7","57"],correct:0
+},
+{
+icon:"➕",title:"Toplama İşlemi",
+text:"<p>Toplama, sayıları bir araya getirmektir.</p><div class='example'>🍎 12 elma + 5 elma = 17 elma<br><br>12 + 5 = 17</div><p>Toplama yaparken birlikleri ve onlukları dikkate alırız.</p>",
+q:"24 + 13 işleminin sonucu kaçtır?",
+a:["36","37","38"],correct:1
+},
+{
+icon:"➖",title:"Çıkarma İşlemi",
+text:"<p>Çıkarma, bir miktardan başka bir miktarı ayırmaktır.</p><div class='example'>🍪 15 kurabiyenin 4 tanesi yenirse:<br>15 - 4 = 11 kurabiye kalır.</div>",
+q:"28 - 6 işleminin sonucu kaçtır?",
+a:["20","22","24"],correct:1
+},
+{
+icon:"✖️",title:"Çarpmaya Giriş",
+text:"<p>Çarpma, eşit grupları toplamanın kısa yoludur.</p><div class='example'>🍓 3 tabakta 2'şer çilek var.<br>2 + 2 + 2 = 6<br>3 × 2 = 6</div>",
+q:"2 + 2 + 2 + 2 işleminin çarpma şeklinde yazılışı hangisidir?",
+a:["2 × 4","2 + 4","4 - 2"],correct:0
+},
+{
+icon:"🔺",title:"Geometrik Şekiller",
+text:"<p>Çevremizde birçok geometrik şekil bulunur.</p><div class='example'>🔺 Üçgen: 3 kenarı vardır.<br>🟦 Kare: 4 eşit kenarı vardır.<br>▭ Dikdörtgen: 4 kenarı vardır.<br>⚪ Çember: Köşesi yoktur.</div>",
+q:"Hangi şeklin 3 kenarı vardır?",
+a:["Kare","Üçgen","Dikdörtgen"],correct:1
+},
+{
+icon:"⏰",title:"Zamanı Ölçme",
+text:"<p>Zamanı saat, gün, hafta, ay ve yıl ile ölçeriz.</p><div class='example'>1 hafta = 7 gün<br>1 yıl = 12 ay<br>1 gün = 24 saat<br>Yarım saat = 30 dakika</div>",
+q:"Bir hafta kaç gündür?",
+a:["5","6","7"],correct:2
+},
+{
+icon:"📏",title:"Uzunluk Ölçme",
+text:"<p>Uzunlukları ölçmek için santimetre (cm) ve metre (m) kullanırız.</p><div class='example'>📏 Kalem: yaklaşık 15 cm<br>🚪 Kapı yüksekliği: yaklaşık 2 m<br>1 metre = 100 santimetre</div>",
+q:"1 metre kaç santimetredir?",
+a:["10","100","1000"],correct:1
+},
+{
+icon:"💰",title:"Paralarımız",
+text:"<p>Alışverişte Türk lirası ve kuruş kullanırız.</p><div class='example'>💵 1 TL = 100 kuruş<br>2 TL + 5 TL = 7 TL<br>10 TL - 3 TL = 7 TL</div>",
+q:"1 TL kaç kuruştur?",
+a:["10","50","100"],correct:2
+}
+];
+
+const cards=document.getElementById("cards");
+
+topics.forEach((t,i)=>{
+const card=document.createElement("div");
+card.className="card";
+card.innerHTML=`<div class="emoji">${t.icon}</div><h3>${i+1}. ${t.title}</h3><p>Konuyu öğrenmek için tıkla!</p>`;
+card.onclick=()=>openTopic(i);
+cards.appendChild(card);
+});
+
+function openTopic(i){
+const t=topics[i];
+document.getElementById("cards").style.display="none";
+document.getElementById("lesson").style.display="block";
+document.getElementById("lessonTitle").textContent=t.icon+" "+t.title;
+document.getElementById("lessonText").innerHTML=t.text;
+document.getElementById("questionText").textContent=t.q;
+document.getElementById("result").textContent="";
+const answers=document.getElementById("answers");
+answers.innerHTML="";
+t.a.forEach((answer,index)=>{
+const button=document.createElement("button");
+button.className="answer";
+button.textContent=String.fromCharCode(65+index)+") "+answer;
+button.onclick=()=>{
+if(index===t.correct){
+document.getElementById("result").textContent="🎉 Harika! Doğru cevap!";
+document.getElementById("result").style.color="green";
+}else{
+document.getElementById("result").textContent="🙂 Tekrar dene! Doğru cevabı bulabilirsin.";
+document.getElementById("result").style.color="#d47700";
+}
+};
+answers.appendChild(button);
+});
+window.scrollTo(0,0);
+}
+
+function backToTopics(){
+document.getElementById("lesson").style.display="none";
+document.getElementById("cards").style.display="grid";
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
