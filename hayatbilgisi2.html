@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DersLab - 2. Sınıf Hayat Bilgisi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f8f3;color:#294333}
+header{background:linear-gradient(120deg,#20965c,#55bd82);color:white;text-align:center;padding:35px 15px}
+header h1{font-size:32px}
+.container{max-width:1050px;margin:25px auto;padding:15px}
+.back{display:inline-block;background:white;color:#20965c;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:bold}
+h2{text-align:center;color:#20965c}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:25px}
+.card{background:white;border-radius:18px;padding:22px;text-align:center;cursor:pointer;border:2px solid transparent;box-shadow:0 4px 12px #0000000c;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#55bd82}
+.emoji{font-size:42px}
+.card h3{color:#20965c}
+#lesson{display:none;background:white;border-radius:20px;padding:25px;margin-top:25px;box-shadow:0 4px 15px #00000010}
+#lesson h2{text-align:left}
+.example{background:#eaf8ef;padding:16px;border-radius:12px;margin:15px 0;line-height:1.7}
+.question{background:#fff5df;padding:18px;border-radius:14px;margin-top:20px}
+.answer{display:block;width:100%;padding:13px;margin:9px 0;border:2px solid #dcefe2;border-radius:10px;background:white;cursor:pointer;font-size:16px;text-align:left}
+.answer:hover{background:#eaf8ef}
+#result{font-weight:bold;margin-top:12px}
+.backbtn{background:#20965c;color:white;border:0;padding:13px 20px;border-radius:10px;cursor:pointer;font-size:16px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#68728b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌍 DersLab Hayat Bilgisi</h1>
+<p>2. Sınıf Hayat Bilgisi Dünyasına Hoş Geldin!</p>
+</header>
+
+<div class="container">
+<a class="back" href="sinif2.html">⬅ Sınıf Sayfasına Dön</a>
+<h2>🌱 Hayat Bilgisi Konuları</h2>
+<p style="text-align:center">Öğrenmek istediğin konuya tıkla!</p>
+
+<div class="cards" id="cards"></div>
+
+<div id="lesson">
+<h2 id="lessonTitle"></h2>
+<div id="lessonText"></div>
+<div class="question">
+<h3>🎯 Mini Test</h3>
+<p id="questionText"></p>
+<div id="answers"></div>
+<p id="result"></p>
+</div>
+<button class="backbtn" onclick="backToTopics()">⬅ Konulara Dön</button>
+</div>
+</div>
+
+<footer>© 2026 DersLab — Reklamsız öğrenme 💜</footer>
+
+<script>
+const topics=[
+{
+icon:"🏫",title:"Okulumuzda Hayat",
+text:"<p>Okulda arkadaşlarımızla birlikte öğrenir, oyun oynar ve etkinlikler yaparız.</p><div class='example'>📌 Sınıfımızı temiz tutmalıyız.<br>📌 Arkadaşlarımızı dinlemeliyiz.<br>📌 Okul eşyalarına zarar vermemeliyiz.<br>📌 Öğretmenimize ve arkadaşlarımıza saygılı olmalıyız.</div>",
+q:"Sınıfımızı nasıl kullanmalıyız?",
+a:["Kirletmeliyiz","Temiz tutmalıyız","Eşyalara zarar vermeliyiz"],correct:1
+},
+{
+icon:"🏠",title:"Evimizde Hayat",
+text:"<p>Ailemizle birlikte yaşadığımız evimizde görev ve sorumluluklarımız vardır.</p><div class='example'>🧹 Odamızı düzenli tutabiliriz.<br>🍽️ Sofrayı hazırlamaya yardım edebiliriz.<br>🧸 Oyuncaklarımızı toplamalıyız.<br>❤️ Aile bireylerimize saygılı olmalıyız.</div>",
+q:"Evde hangi davranış doğrudur?",
+a:["Odamızı toplamak","Eşyaları kırmak","Çöpleri yere atmak"],correct:0
+},
+{
+icon:"🍎",title:"Sağlıklı Hayat",
+text:"<p>Sağlıklı olmak için dengeli beslenmeli, hareket etmeli ve temizliğimize dikkat etmeliyiz.</p><div class='example'>🍎 Meyve ve sebze yemeliyiz.<br>🪥 Dişlerimizi düzenli fırçalamalıyız.<br>💧 Yeterince su içmeliyiz.<br>😴 Düzenli uyumalıyız.</div>",
+q:"Dişlerimizi neyle temizlemeliyiz?",
+a:["Oyuncakla","Diş fırçasıyla","Kalemle"],correct:1
+},
+{
+icon:"🛡️",title:"Güvenli Hayat",
+text:"<p>Güvenliğimiz için tehlikeli durumlardan uzak durmalı ve gerektiğinde büyüklerimizden yardım istemeliyiz.</p><div class='example'>⚡ Elektrikli prizlerle oynamamalıyız.<br>🔥 Ateşle oynamamalıyız.<br>🚪 Tanımadığımız kişilere kapıyı açmamalıyız.<br>👨‍👩‍👧 Tehlikeli bir durumda güvendiğimiz bir büyüğe haber vermeliyiz.</div>",
+q:"Prizlerle nasıl davranmalıyız?",
+a:["İçine cisim sokmalıyız","Oynamamalıyız","Su dökmeliyiz"],correct:1
+},
+{
+icon:"🌳",title:"Doğada Hayat",
+text:"<p>Doğa; ağaçlar, hayvanlar, bitkiler, su ve havadan oluşan yaşam alanımızdır.</p><div class='example'>🌱 Ağaçları korumalıyız.<br>🗑️ Çöpleri çöp kutusuna atmalıyız.<br>💧 Suyu boşa harcamamalıyız.<br>🐦 Hayvanlara zarar vermemeliyiz.</div>",
+q:"Çöplerimizi nereye atmalıyız?",
+a:["Yere","Denize","Çöp kutusuna"],correct:2
+},
+{
+icon:"🇹🇷",title:"Ülkemizde Hayat",
+text:"<p>Türkiye bizim ülkemizdir. Ülkemizin başkenti Ankara'dır. Bayrağımız kırmızı ve beyazdır.</p><div class='example'>🇹🇷 Bayrağımıza saygı duyarız.<br>🏛️ Başkentimiz Ankara'dır.<br>🤝 Farklı kültürlere ve insanlara saygılı oluruz.</div>",
+q:"Türkiye'nin başkenti neresidir?",
+a:["İstanbul","Ankara","İzmir"],correct:1
+},
+{
+icon:"🤝",title:"Yardımlaşma ve Dayanışma",
+text:"<p>İnsanların birbirine destek olması yardımlaşmadır. Birlikte hareket etmek dayanışmayı güçlendirir.</p><div class='example'>📚 Arkadaşımıza derslerinde yardımcı olabiliriz.<br>👵 Yaşlılara destek olabiliriz.<br>❤️ İhtiyaç sahipleriyle paylaşımda bulunabiliriz.</div>",
+q:"Arkadaşımızın kalemini kaybettiğini görürsek ne yapabiliriz?",
+a:["Ona gülebiliriz","Yardımcı olabiliriz","Onu görmezden gelebiliriz"],correct:1
+},
+{
+icon:"🚦",title:"Trafik Kuralları",
+text:"<p>Trafik kuralları yollarda güvenli hareket etmemizi sağlar.</p><div class='example'>🚶 Yaya geçidini kullanmalıyız.<br>🚦 Trafik ışıklarına uymalıyız.<br>👀 Karşıya geçmeden önce yolu kontrol etmeliyiz.<br>🚗 Araçta emniyet kemeri takmalıyız.</div>",
+q:"Karşıdan karşıya nereden geçmeliyiz?",
+a:["Yaya geçidinden","Araçların arasından","İstediğimiz yerden"],correct:0
+}
+];
+
+const cards=document.getElementById("cards");
+
+topics.forEach((t,i)=>{
+const card=document.createElement("div");
+card.className="card";
+card.innerHTML=`<div class="emoji">${t.icon}</div><h3>${i+1}. ${t.title}</h3><p>Konuyu öğrenmek için tıkla!</p>`;
+card.onclick=()=>openTopic(i);
+cards.appendChild(card);
+});
+
+function openTopic(i){
+const t=topics[i];
+document.getElementById("cards").style.display="none";
+document.getElementById("lesson").style.display="block";
+document.getElementById("lessonTitle").textContent=t.icon+" "+t.title;
+document.getElementById("lessonText").innerHTML=t.text;
+document.getElementById("questionText").textContent=t.q;
+document.getElementById("result").textContent="";
+const answers=document.getElementById("answers");
+answers.innerHTML="";
+t.a.forEach((answer,index)=>{
+const button=document.createElement("button");
+button.className="answer";
+button.textContent=String.fromCharCode(65+index)+") "+answer;
+button.onclick=()=>{
+if(index===t.correct){
+document.getElementById("result").textContent="🎉 Harika! Doğru cevap!";
+document.getElementById("result").style.color="green";
+}else{
+document.getElementById("result").textContent="🙂 Tekrar dene! Doğru cevabı bulabilirsin.";
+document.getElementById("result").style.color="#d47700";
+}
+};
+answers.appendChild(button);
+});
+window.scrollTo(0,0);
+}
+
+function backToTopics(){
+document.getElementById("lesson").style.display="none";
+document.getElementById("cards").style.display="grid";
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
