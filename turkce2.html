@@ -6,176 +6,201 @@
 <title>DersLab - 2. Sınıf Türkçe</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6ff;color:#26324b;line-height:1.6}
-header{background:linear-gradient(135deg,#3157d5,#5278ed);color:white;text-align:center;padding:30px 15px}
-main{max-width:850px;margin:25px auto;padding:0 15px}
-.card{background:white;padding:22px;margin-bottom:18px;border-radius:16px;box-shadow:0 4px 12px #d0d4df}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5ff;color:#26345c}
+header{background:linear-gradient(120deg,#3157d5,#7658e8);color:white;text-align:center;padding:25px}
+header h1{margin:0;font-size:30px}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;border-radius:18px;padding:24px;margin-bottom:18px;box-shadow:0 4px 15px #26345c15}
 h2{color:#3157d5}
-button{background:#3157d5;color:white;border:0;padding:12px 18px;border-radius:9px;cursor:pointer;font-size:15px;margin:5px}
-button:hover{background:#2446b8}
-.topic-button{display:block;width:100%;text-align:left;margin:10px 0}
+button{border:0;border-radius:12px;padding:13px 18px;margin:6px;background:#3157d5;color:white;font-size:16px;cursor:pointer}
+button:hover{background:#2342ad}
+.option{display:block;width:100%;text-align:left;background:#edf1ff;color:#26345c;margin:10px 0}
+.option:hover{background:#dce5ff}
+.passage{background:#fff5d9;border-left:5px solid #f2b632;padding:15px;border-radius:10px;line-height:1.7;margin:15px 0}
+#feedback{font-weight:bold;margin:15px 0}
 .hidden{display:none}
-.info{background:#eef2ff;padding:15px;border-left:4px solid #3157d5;border-radius:8px;margin:15px 0}
-.question{background:#f8f9ff;padding:16px;border-radius:12px;margin-top:18px}
-.answer{display:block;width:100%;text-align:left;background:white;color:#26324b;border:1px solid #d8def0;margin:8px 0}
-.answer:hover{background:#eef2ff}
-#feedback{font-weight:bold;margin-top:12px}
-footer{text-align:center;padding:20px;color:#64708a}
+.topic{width:100%;text-align:left}
+.small{color:#68738e}
 </style>
 </head>
 <body>
-
 <header>
-<h1>📖 2. Sınıf Türkçe</h1>
-<p>DersLab · Öğren, keşfet ve eğlen!</p>
+<h1>📚 DersLab - 2. Sınıf Türkçe</h1>
+<p>Öğren, oku, çöz ve eğlen!</p>
 </header>
-
 <main>
+<section id="topics" class="card">
+<h2>🌟 Konunu Seç</h2>
+<p>Çalışmak istediğin konuyu seç.</p>
+<div id="topicButtons"></div>
+</section>
 
-<div class="card" id="intro">
-<h2>Merhaba! 👋 DersLab Türkçe'ye Hoş Geldin!</h2>
-<p>Türkçe dersinde yeni bilgiler öğrenmeye hazır mısın?</p>
-<p>📚 Önce çalışmak istediğin konuyu seç.</p>
-<p>✏️ Konu anlatımını dikkatlice oku.</p>
-<p>📝 Ardından o konunun sorusunu çöz.</p>
-<p>🏆 Toplam 5 farklı konuda 5 soru seni bekliyor!</p>
-</div>
-
-<div class="card" id="topics">
-<h2>📚 Konunu Seç</h2>
-<button class="topic-button" onclick="openTopic(0)">1. Okuma ve Anlama</button>
-<button class="topic-button" onclick="openTopic(1)">2. Kelime ve Cümleler</button>
-<button class="topic-button" onclick="openTopic(2)">3. Yazım Kuralları</button>
-<button class="topic-button" onclick="openTopic(3)">4. Noktalama İşaretleri</button>
-<button class="topic-button" onclick="openTopic(4)">5. Şiir ve Metinler</button>
-</div>
-
-<div class="card hidden" id="lesson">
+<section id="lesson" class="card hidden">
 <h2 id="lessonTitle"></h2>
-<div id="lessonText"></div>
+<p id="lessonText"></p>
 <button onclick="startTest()">Teste Geç 📝</button>
 <button onclick="backToTopics()">Konulara Dön</button>
-</div>
+</section>
 
-<div class="card hidden" id="test">
-<h2 id="testTitle">Mini Test</h2>
-<div class="info" id="questionInfo"></div>
-<div class="question">
-<h3 id="questionText"></h3>
+<section id="test" class="card hidden">
+<p class="small" id="progress"></p>
+<div id="questionArea">
+<div class="passage" id="passage"></div>
+<h2 id="question"></h2>
 <div id="answers"></div>
-<div id="feedback"></div>
+<p id="feedback"></p>
+<button id="nextButton" class="hidden" onclick="nextQuestion()">Sonraki Soru ➜</button>
 </div>
-<button id="backButton" class="hidden" onclick="backToTopics()">Konulara Dön</button>
+<div id="result" class="hidden">
+<h2>🎉 Test Tamamlandı!</h2>
+<h2 id="score"></h2>
+<p id="resultText"></p>
+<button onclick="backToTopics()">Konulara Dön</button>
 </div>
-
+</section>
 </main>
-
-<footer>© 2026 DersLab — Reklamsız öğrenme 💜</footer>
 
 <script>
 const topics = [
 {
-title:"📚 Okuma ve Anlama",
-lesson:"Bir metni okurken dikkatli olmalıyız. Metindeki kişileri, olayları ve olayların geçtiği yeri bulmalıyız.",
-info:"Bir metni anlamak için onu dikkatlice okumalı ve olayları takip etmeliyiz.",
-question:"Bir hikâyede olayları öğrenmek için ne yapmalıyız?",
-answers:["Metni dikkatlice okumalıyız.","Kitabı kapatmalıyız.","Başka bir şey düşünmeliyiz."],
-correct:0
+title:"📖 Okuma ve Anlama",
+lesson:"Okuduğumuz metni dikkatlice okumalıyız. Metindeki kişileri, olayları ve yerleri bulabiliriz. Soruları cevaplarken metinden yararlanırız.",
+questions:[
+{passage:"Ece sabah erkenden uyandı. Kahvaltısını yaptıktan sonra çantasını aldı ve okula gitti.",question:"Ece kahvaltıdan sonra nereye gitti?",answers:["Parkına","Okula","Markete"],correct:1},
+{passage:"Mert'in küçük bir kedisi vardı. Kedinin adı Pamuk'tu. Pamuk süt içmeyi çok severdi.",question:"Kedinin adı nedir?",answers:["Pamuk","Boncuk","Minnoş"],correct:0},
+{passage:"Ali hafta sonu ailesiyle pikniğe gitti. Ağaçların altında oyun oynadı ve kitap okudu.",question:"Ali pikniğe kiminle gitti?",answers:["Arkadaşlarıyla","Öğretmeniyle","Ailesiyle"],correct:2},
+{passage:"Zeynep bahçedeki çiçekleri suladı. Çiçekler su içince daha canlı göründü.",question:"Zeynep neyi suladı?",answers:["Ağaçları","Çiçekleri","Çimleri"],correct:1},
+{passage:"Can yağmurlu bir günde şemsiyesini aldı. Böylece okula giderken ıslanmadı.",question:"Can neden şemsiye aldı?",answers:["Yağmur yağdığı için","Güneş açtığı için","Kar yağdığı için"],correct:0}
+]
 },
 {
-title:"✏️ Kelime ve Cümleler",
-lesson:"Kelimeler bir araya gelerek cümleleri oluşturur. Cümleler anlamlı bir düşünce anlatır.",
-info:"Kelimeler bir araya gelerek anlamlı cümleler oluşturur.",
-question:"Aşağıdakilerden hangisi anlamlı bir cümledir?",
-answers:["Güzel bugün hava.","Bugün hava güzel.","Hava bugün güzel mi değil."],
-correct:1
+title:"🔤 Kelime ve Cümleler",
+lesson:"Kelimeler bir araya gelerek cümleleri oluşturur. Cümleler anlamlı olmalıdır. Kelimelerin eş ve zıt anlamlarını da öğrenebiliriz.",
+questions:[
+{passage:"Küçük kelimesinin zıt anlamlısı büyüktür. Örneğin küçük bir top ve büyük bir top diyebiliriz.",question:"Küçük kelimesinin zıt anlamlısı hangisidir?",answers:["Minik","Büyük","Ufak"],correct:1},
+{passage:"Mutlu ve sevinçli kelimeleri birbirine yakın anlam taşır. İkisi de iyi hissetmeyi anlatır.",question:"Mutlu kelimesinin eş anlamlısı hangisidir?",answers:["Üzgün","Kızgın","Sevinçli"],correct:2},
+{passage:"Kuşlar gökyüzünde uçar. Bu cümlede bir iş anlatılmaktadır.",question:"Cümlede kim uçuyor?",answers:["Kuşlar","Balıklar","Çocuklar"],correct:0},
+{passage:"Elma, armut ve muz birer meyvedir. Meyveler sağlıklı beslenmemize yardımcı olur.",question:"Hangisi bir meyvedir?",answers:["Masa","Muz","Kalem"],correct:1},
+{passage:"Cümleler büyük harfle başlar ve uygun noktalama işaretiyle biter.",question:"Hangisi doğru yazılmış bir cümledir?",answers:["ali okula gitti","Ali okula gitti.","ali Okula gitti."],correct:1}
+]
 },
 {
-title:"🔤 Yazım Kuralları",
-lesson:"Cümlelerin ilk harfi büyük yazılır. İnsan ve şehir isimleri de büyük harfle başlar.",
-info:"Özel isimler büyük harfle başlar. Örneğin: Ali, Ankara, Türkiye.",
-question:"Hangi kelime doğru yazılmıştır?",
-answers:["ankara","ali","İstanbul"],
-correct:2
+title:"✍️ Yazım Kuralları",
+lesson:"Cümlelerin ilk harfi büyük yazılır. İnsan ve şehir isimleri büyük harfle başlar. Özel isimlere gelen ekler kesme işaretiyle ayrılır.",
+questions:[
+{passage:"İnsan isimleri özel isimdir. Bu nedenle isimlerin ilk harfi büyük yazılır.",question:"Hangisi doğru yazılmıştır?",answers:["ayşe","Ayşe","AYşe"],correct:1},
+{passage:"Şehir isimleri büyük harfle başlar. Örneğin Ankara, İstanbul ve Konya.",question:"Hangisi doğru yazılmış bir şehir adıdır?",answers:["istanbul","konya","Ankara"],correct:2},
+{passage:"Cümleye başlarken ilk kelimenin ilk harfi büyük yazılır.",question:"Hangisi doğru yazılmıştır?",answers:["Bugün hava güzel.","bugün hava güzel.","Bugün Hava güzel."],correct:0},
+{passage:"Özel isimlere gelen bazı ekler kesme işaretiyle ayrılır. Örneğin Ece'nin kitabı.",question:"Hangisi doğru yazılmıştır?",answers:["Ali nin","Ali'nin","Alinin"],correct:1},
+{passage:"Gün adları belirli bir tarih bildirmediğinde küçük harfle başlar.",question:"Hangisi doğru yazılmıştır?",answers:["Pazartesi okula gideceğim.","pazartesi okula gideceğim.","Pazartesi Okula gideceğim."],correct:0}
+]
 },
 {
 title:"❗ Noktalama İşaretleri",
-lesson:"Nokta tamamlanmış cümlelerin sonuna, soru işareti soru cümlelerinin sonuna konur.",
-info:"Bir soru sorarken cümlenin sonuna soru işareti (?) koyarız.",
-question:"'Sen kaç yaşındasın' cümlesinin sonuna hangisi gelmelidir?",
-answers:["Nokta (.)","Soru işareti (?)","Virgül (,)"],
-correct:1
+lesson:"Nokta cümle sonunda kullanılır. Soru işareti soru cümlelerinin sonunda bulunur. Ünlem işareti sevinç ve şaşkınlık gibi duyguları anlatır.",
+questions:[
+{passage:"Bir cümle tamamlandığında sonuna nokta konur. Örneğin: Bugün kitap okudum.",question:"Cümle sonunda hangisi kullanılır?",answers:["Nokta","Virgül","Soru işareti"],correct:0},
+{passage:"Soru sorarken cümlenin sonuna soru işareti koyarız.",question:"'Adın ne' cümlesinin sonuna hangisi gelir?",answers:["Nokta","Soru işareti","Ünlem"],correct:1},
+{passage:"Yaşasın, bayram geldi! Bu cümlede sevinç anlatılmıştır.",question:"Sevinç bildiren cümlenin sonunda hangi işaret kullanılır?",answers:["Virgül","Nokta","Ünlem"],correct:2},
+{passage:"Virgül, cümlede eş görevli kelimeleri ayırmak için kullanılabilir. Örneğin: Elma, armut, muz aldım.",question:"Elma ve armut kelimelerini ayıran işaret hangisidir?",answers:["Virgül","Nokta","Soru işareti"],correct:0},
+{passage:"Soru cümleleri bir şey öğrenmek için sorulur. Örneğin: Bugün okula geldin mi?",question:"Hangisi soru cümlesidir?",answers:["Hava çok güzel.","Kitabımı aldım.","Sen kaç yaşındasın?"],correct:2}
+]
 },
 {
 title:"🎵 Şiir ve Metinler",
-lesson:"Şiirler dizelerden oluşur. Öyküler olayları anlatır. Bilgilendirici metinler bize bilgi verir.",
-info:"Şiirde her bir satıra dize denir. Dizeler bir araya gelerek şiiri oluşturur.",
-question:"Şiirin her bir satırına ne denir?",
-answers:["Başlık","Dize","Paragraf"],
-correct:1
+lesson:"Şiirler dizelerden oluşur. Şiirlerde uyak ve ritim bulunabilir. Metinleri okurken ana konuyu anlamaya çalışırız.",
+questions:[
+{passage:"Minik kuşum ötüyor, Daldan dala geçiyor. Bu kısa şiirde bir kuştan söz ediliyor.",question:"Şiirde hangi hayvandan söz ediliyor?",answers:["Kedi","Kuş","Köpek"],correct:1},
+{passage:"Şiirlerde her satıra dize denir. Birkaç dize bir araya gelerek şiiri oluşturur.",question:"Şiirin her satırına ne denir?",answers:["Dize","Başlık","Paragraf"],correct:0},
+{passage:"Güneş doğdu, gün başladı. Çocuklar neşeyle okula koştu. Bu metinde sabah anlatılıyor.",question:"Çocuklar nereye koştu?",answers:["Bahçeye","Eve","Okula"],correct:2},
+{passage:"Kırmızı balon gökyüzüne yükseldi. Çocuk balonunu izlerken çok sevindi.",question:"Balon ne renktir?",answers:["Mavi","Kırmızı","Sarı"],correct:1},
+{passage:"Bir metnin başlığı, metnin konusunu anlamamıza yardımcı olur. Başlık metin hakkında ipucu verir.",question:"Başlık bize ne hakkında bilgi verir?",answers:["Metnin konusu","Yazarın yaşı","Sayfa sayısı"],correct:0}
+]
 }
 ];
 
-let selectedTopic = 0;
+let selectedTopic=0;
+let questionIndex=0;
+let correctCount=0;
 
-function openTopic(index){
-selectedTopic=index;
-const t=topics[index];
-document.getElementById("topics").classList.add("hidden");
-document.getElementById("intro").classList.add("hidden");
-document.getElementById("test").classList.add("hidden");
-document.getElementById("lesson").classList.remove("hidden");
-document.getElementById("lessonTitle").textContent=t.title;
-document.getElementById("lessonText").innerHTML="<p>"+t.lesson+"</p>";
-}
-
-function startTest(){
-const t=topics[selectedTopic];
-document.getElementById("lesson").classList.add("hidden");
-document.getElementById("test").classList.remove("hidden");
-document.getElementById("testTitle").textContent=t.title+" - Mini Test";
-document.getElementById("questionInfo").textContent="📖 "+t.info;
-document.getElementById("questionText").textContent=t.question;
-document.getElementById("feedback").textContent="";
-document.getElementById("backButton").classList.add("hidden");
-
-const answers=document.getElementById("answers");
-answers.innerHTML="";
-
-t.answers.forEach((answer,index)=>{
-const button=document.createElement("button");
-button.className="answer";
-button.textContent=String.fromCharCode(65+index)+") "+answer;
-button.onclick=()=>checkAnswer(index);
-answers.appendChild(button);
+function showTopics(){
+document.getElementById("topicButtons").innerHTML="";
+topics.forEach((topic,index)=>{
+let button=document.createElement("button");
+button.className="topic";
+button.textContent=topic.title;
+button.onclick=()=>openTopic(index);
+document.getElementById("topicButtons").appendChild(button);
 });
 }
-
+function openTopic(index){
+selectedTopic=index;
+document.getElementById("topics").classList.add("hidden");
+document.getElementById("test").classList.add("hidden");
+document.getElementById("lesson").classList.remove("hidden");
+document.getElementById("lessonTitle").textContent=topics[index].title;
+document.getElementById("lessonText").textContent=topics[index].lesson;
+}
+function startTest(){
+questionIndex=0;
+correctCount=0;
+document.getElementById("lesson").classList.add("hidden");
+document.getElementById("test").classList.remove("hidden");
+document.getElementById("questionArea").classList.remove("hidden");
+document.getElementById("result").classList.add("hidden");
+showQuestion();
+}
+function showQuestion(){
+let q=topics[selectedTopic].questions[questionIndex];
+document.getElementById("progress").textContent="Soru "+(questionIndex+1)+" / 5";
+document.getElementById("passage").textContent=q.passage;
+document.getElementById("question").textContent=q.question;
+document.getElementById("feedback").textContent="";
+document.getElementById("answers").innerHTML="";
+document.getElementById("nextButton").classList.add("hidden");
+q.answers.forEach((answer,index)=>{
+let button=document.createElement("button");
+button.className="option";
+button.textContent=String.fromCharCode(65+index)+") "+answer;
+button.onclick=()=>checkAnswer(index);
+document.getElementById("answers").appendChild(button);
+});
+}
 function checkAnswer(index){
-const t=topics[selectedTopic];
-const buttons=document.querySelectorAll(".answer");
+let q=topics[selectedTopic].questions[questionIndex];
+let buttons=document.querySelectorAll(".option");
 buttons.forEach(button=>button.disabled=true);
-
-const feedback=document.getElementById("feedback");
-
-if(index===t.correct){
-feedback.textContent="🎉 Doğru cevap! Harika iş çıkardın!";
-feedback.style.color="#16834a";
+if(index===q.correct){
+correctCount++;
+document.getElementById("feedback").textContent="✅ Doğru cevap!";
+document.getElementById("feedback").style.color="green";
 }else{
-feedback.textContent="😊 Bu kez olmadı. Doğru cevap: "+t.answers[t.correct];
-feedback.style.color="#b45309";
+document.getElementById("feedback").textContent="❌ Yanlış cevap. Doğru cevap: "+q.answers[q.correct];
+document.getElementById("feedback").style.color="red";
 }
-
-document.getElementById("backButton").classList.remove("hidden");
+document.getElementById("nextButton").textContent=questionIndex===4?"Sonuçları Gör 🎉":"Sonraki Soru ➜";
+document.getElementById("nextButton").classList.remove("hidden");
 }
-
+function nextQuestion(){
+if(questionIndex<4){
+questionIndex++;
+showQuestion();
+}else{
+showResult();
+}
+}
+function showResult(){
+document.getElementById("questionArea").classList.add("hidden");
+document.getElementById("result").classList.remove("hidden");
+document.getElementById("score").textContent=correctCount+" / 5 doğru";
+document.getElementById("resultText").textContent="Bu testte "+correctCount+" soruyu doğru cevapladın. Harika çalıştın!";
+}
 function backToTopics(){
 document.getElementById("lesson").classList.add("hidden");
 document.getElementById("test").classList.add("hidden");
 document.getElementById("topics").classList.remove("hidden");
-document.getElementById("intro").classList.remove("hidden");
 }
+showTopics();
 </script>
-
 </body>
 </html>
