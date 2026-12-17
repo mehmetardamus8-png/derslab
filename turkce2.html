@@ -5,170 +5,260 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DersLab - 2. Sınıf Türkçe</title>
 <style>
-:root{--blue:#3157d5;--ink:#26324b;--muted:#64708a;--bg:#f3f6ff}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-header{background:linear-gradient(135deg,#3157d5,#5278ed);color:white;text-align:center;padding:34px 18px}
-header h1{margin:0 0 8px;font-size:clamp(25px,5vw,36px)}
-header p{margin:0}
-main{max-width:900px;margin:28px auto;padding:0 16px 40px}
-.intro{background:white;border-radius:16px;padding:18px 22px;margin-bottom:20px;box-shadow:0 4px 12px #d0d4df}
-.topic{background:white;margin:18px 0;padding:22px;border-radius:18px;box-shadow:0 4px 12px #d0d4df}
-.topic h2{color:var(--blue);margin:0 0 6px}
-.topic p{margin-top:5px}
-button{background:var(--blue);color:white;border:0;padding:11px 18px;border-radius:9px;cursor:pointer;font-size:15px;font-weight:bold}
+body{margin:0;font-family:Arial;background:#f3f6ff;color:#26324b;line-height:1.6}
+header{background:linear-gradient(135deg,#3157d5,#5278ed);color:white;text-align:center;padding:30px 15px}
+main{max-width:850px;margin:25px auto;padding:0 15px}
+.card,.panel{background:white;padding:22px;margin:15px 0;border-radius:16px;box-shadow:0 4px 12px #d0d4df}
+h2{color:#3157d5}
+button{background:#3157d5;color:white;border:0;padding:12px 20px;border-radius:9px;cursor:pointer;font-size:15px;font-weight:bold;margin:5px}
 button:hover{background:#2446b8}
-.lesson{display:none;border-top:1px solid #e5e9f4;margin-top:18px;padding-top:14px}
-.lesson.open{display:block}
-.lesson h3{color:#263f9c;margin-bottom:5px}
-.example{background:#eef2ff;border-left:4px solid var(--blue);padding:12px 15px;border-radius:8px;margin:12px 0}
-.question{background:#f8f9ff;padding:14px;border-radius:12px;margin:12px 0}
-.answer{display:block;margin:7px 0;background:white;color:var(--ink);border:1px solid #d8def0;text-align:left;width:100%;font-weight:normal}
-.answer:hover{background:#eef2ff}
-.feedback{font-weight:bold;min-height:24px;margin:8px 0}
-.small{color:var(--muted);font-size:14px}
-footer{text-align:center;color:var(--muted);padding:20px}
+.topicButton{width:100%;text-align:left;background:white;color:#26324b;border:1px solid #d8def0;padding:17px}
+.topicButton:hover{background:#eef2ff;color:#26324b}
+.hidden{display:none}
+.example{background:#eef2ff;padding:14px;border-radius:10px;margin:15px 0}
+.answer{display:block;width:100%;text-align:left;background:white;color:#26324b;border:1px solid #ccd5ee;margin:10px 0}
+.answer:hover{background:#eef2ff;color:#26324b}
+.feedback{font-weight:bold;margin-top:12px}
+.progress{color:#64708a;font-weight:bold}
+footer{text-align:center;padding:25px;color:#64708a}
 </style>
 </head>
 <body>
+
 <header>
-  <h1>📖 2. Sınıf Türkçe</h1>
-  <p>DersLab · Konu anlatımları ve mini testler</p>
+<h1>📖 2. Sınıf Türkçe</h1>
+<p>DersLab · Konu Anlatımları ve Testler</p>
 </header>
+
 <main>
-  <section class="intro">
-    <h2>Merhaba! 👋</h2>
-    <p>Bu sayfada Türkçe konularını kısa anlatımlarla öğrenebilir, örnekleri inceleyebilir ve mini soruları çözebilirsin. Başlamak istediğin konunun düğmesine bas.</p>
-    <p class="small">İpucu: Önce anlatımı oku, sonra mini testi çöz.</p>
-  </section>
 
-  <section class="topic">
-    <h2>📚 1. Okuma ve Anlama</h2>
-    <p>Bir metni dikkatlice okuyup ne anlattığını bulmayı öğren.</p>
-    <button onclick="toggleLesson('reading',this)">Derste Başla</button>
-    <div class="lesson" id="reading">
-      <h3>Metni nasıl anlarız?</h3>
-      <ul>
-        <li>Metni acele etmeden, dikkatlice oku.</li>
-        <li>Metindeki kişi, yer ve olayları bul.</li>
-        <li>“Kim?”, “Nerede?”, “Ne zaman?” ve “Ne oldu?” sorularını sor.</li>
-        <li>Metnin ana fikrini, yani bize anlatmak istediği temel düşünceyi bul.</li>
-      </ul>
-      <div class="example"><b>Örnek metin:</b> Ece sabah erkenden uyandı. Saksıdaki çiçeğinin toprağını suladı. Sonra çantasını alıp okula gitti.<br><b>Kim?</b> Ece. <b>Ne yaptı?</b> Çiçeğini suladı ve okula gitti.</div>
-      <div class="question"><b>Mini test:</b> Ece önce ne yaptı?
-        <button class="answer" onclick="check(this,false)">Çantasını aldı.</button>
-        <button class="answer" onclick="check(this,true)">Çiçeğini suladı.</button>
-        <button class="answer" onclick="check(this,false)">Parkta oynadı.</button>
-        <div class="feedback"></div>
-      </div>
-    </div>
-  </section>
+<section id="topicScreen">
+<div class="card">
+<h2>Merhaba! 👋</h2>
+<p>Önce öğrenmek istediğin konuyu seç. Konu anlatımını oku, ardından 3 soruluk testini çöz!</p>
+</div>
 
-  <section class="topic">
-    <h2>✏️ 2. Kelime ve Cümleler</h2>
-    <p>Kelimelerin anlamlarını ve düzgün cümle kurmayı öğren.</p>
-    <button onclick="toggleLesson('words',this)">Derste Başla</button>
-    <div class="lesson" id="words">
-      <h3>Kelimeler ve anlamları</h3>
-      <p>Kelimeler varlıkları, hareketleri, duyguları ve düşünceleri anlatır. Bilmediğimiz bir kelimenin anlamını cümleden tahmin edebilir veya sözlüğe bakabiliriz.</p>
-      <h3>Cümle nedir?</h3>
-      <p>Bir düşünceyi, duyguyu veya işi anlatan kelime dizisine cümle denir. Cümle anlamlı olmalı ve genellikle büyük harfle başlamalıdır.</p>
-      <div class="example"><b>Karışık kelimeler:</b> kitap / okuyorum / Ben<br><b>Doğru cümle:</b> Ben kitap okuyorum.</div>
-      <div class="question"><b>Mini test:</b> Hangisi anlamlı ve düzgün bir cümledir?
-        <button class="answer" onclick="check(this,false)">Bahçede güzel.</button>
-        <button class="answer" onclick="check(this,true)">Çocuklar bahçede oynuyor.</button>
-        <button class="answer" onclick="check(this,false)">Oynuyor çocuklar bahçede mi.</button>
-        <div class="feedback"></div>
-      </div>
-    </div>
-  </section>
+<div class="card">
+<h2>📚 Konu Seçimi</h2>
+<div id="topicList"></div>
+</div>
+</section>
 
-  <section class="topic">
-    <h2>🔤 3. Yazım Kuralları</h2>
-    <p>Büyük harfleri ve kelimelerin doğru yazılışını öğren.</p>
-    <button onclick="toggleLesson('writing',this)">Derste Başla</button>
-    <div class="lesson" id="writing">
-      <h3>Büyük harflerin kullanımı</h3>
-      <ul>
-        <li>Cümlelerin ilk harfi büyük yazılır.</li>
-        <li>Kişi adları ve soyadları büyük harfle başlar.</li>
-        <li>Şehir ve ülke adları büyük harfle başlar.</li>
-      </ul>
-      <div class="example"><b>Doğru yazım:</b> Ayşe, Ankara'ya gitti.<br><b>Yanlış yazım:</b> ayşe, ankara'ya gitti.</div>
-      <h3>Özel adlar</h3>
-      <p>İnsanlara, şehirlere ve ülkelere verilen özel adlar büyük harfle başlar: Mehmet, İzmir, Türkiye.</p>
-      <div class="question"><b>Mini test:</b> Hangi cümle doğru yazılmıştır?
-        <button class="answer" onclick="check(this,false)">ali bugün okula gitti.</button>
-        <button class="answer" onclick="check(this,true)">Ali bugün okula gitti.</button>
-        <button class="answer" onclick="check(this,false)">Ali bugün Okula gitti.</button>
-        <div class="feedback"></div>
-      </div>
-    </div>
-  </section>
+<section id="lessonScreen" class="hidden">
+<div class="panel">
+<h2 id="lessonTitle"></h2>
+<div id="lessonContent"></div>
+<button onclick="startTest()">📝 Teste Geç</button>
+<button onclick="showTopics()">← Konulara Dön</button>
+</div>
+</section>
 
-  <section class="topic">
-    <h2>❗ 4. Noktalama İşaretleri</h2>
-    <p>Nokta, soru işareti ve virgülün nerede kullanıldığını öğren.</p>
-    <button onclick="toggleLesson('punctuation',this)">Derste Başla</button>
-    <div class="lesson" id="punctuation">
-      <h3>Temel noktalama işaretleri</h3>
-      <ul>
-        <li><b>Nokta (.)</b> Tamamlanmış cümlelerin sonuna konur.</li>
-        <li><b>Soru işareti (?)</b> Soru cümlelerinin sonuna konur.</li>
-        <li><b>Ünlem işareti (!)</b> Sevinç, korku veya şaşırma gibi duyguları anlatan cümlelerde kullanılır.</li>
-        <li><b>Virgül (,)</b> Eş görevli kelimeleri ayırmak için kullanılabilir.</li>
-      </ul>
-      <div class="example">Bugün hava güzel.<br>Senin adın ne?<br>Yaşasın, kazandık!<br>Elma, armut ve muz aldım.</div>
-      <div class="question"><b>Mini test:</b> “Bugün bize gelecek misin” cümlesinin sonuna hangisi gelmelidir?
-        <button class="answer" onclick="check(this,false)">Nokta (.)</button>
-        <button class="answer" onclick="check(this,true)">Soru işareti (?)</button>
-        <button class="answer" onclick="check(this,false)">Virgül (,)</button>
-        <div class="feedback"></div>
-      </div>
-    </div>
-  </section>
+<section id="testScreen" class="hidden">
+<div class="panel">
+<h2 id="testTitle"></h2>
+<p class="progress" id="progress"></p>
+<h3 id="questionText"></h3>
+<div id="answers"></div>
+<div class="feedback" id="feedback"></div>
+</div>
+</section>
 
-  <section class="topic">
-    <h2>🎵 5. Şiir ve Metinler</h2>
-    <p>Şiirleri, öyküleri ve bilgilendirici metinleri tanımayı öğren.</p>
-    <button onclick="toggleLesson('texts',this)">Derste Başla</button>
-    <div class="lesson" id="texts">
-      <h3>Metin türleri</h3>
-      <ul>
-        <li><b>Öykü:</b> Kişilerin başından geçen olayları anlatır.</li>
-        <li><b>Şiir:</b> Duygu ve düşünceleri dizelerle anlatır.</li>
-        <li><b>Bilgilendirici metin:</b> Bir konu hakkında bilgi verir.</li>
-      </ul>
-      <div class="example"><b>Kısa şiir örneği:</b><br>Güneş doğar gökyüzüne,<br>Kuşlar konar pencereye.<br>Yeni bir gün başlar yine,<br>Sevinç dolar her köşeye.</div>
-      <p>Şiirde her satıra <b>dize</b> denir. Birden fazla dize bir araya gelerek şiiri oluşturur.</p>
-      <div class="question"><b>Mini test:</b> Şiirin her bir satırına ne denir?
-        <button class="answer" onclick="check(this,true)">Dize</button>
-        <button class="answer" onclick="check(this,false)">Başlık</button>
-        <button class="answer" onclick="check(this,false)">Paragraf</button>
-        <div class="feedback"></div>
-      </div>
-    </div>
-  </section>
+<section id="resultScreen" class="hidden">
+<div class="panel">
+<h2>🎉 Test Tamamlandı!</h2>
+<h3 id="resultText"></h3>
+<p id="resultMessage"></p>
+<button onclick="showTopics()">📚 Diğer Konulara Bak</button>
+</div>
+</section>
+
 </main>
+
 <footer>© 2026 DersLab — Reklamsız öğrenme 💜</footer>
+
 <script>
-function toggleLesson(id,button){
-  const lesson=document.getElementById(id);
-  const opening=!lesson.classList.contains('open');
-  lesson.classList.toggle('open');
-  button.textContent=opening?'Konuyu Kapat':'Derste Başla';
+const topics = [
+{
+title:"📚 1. Okuma ve Anlama",
+description:"Metni dikkatlice okuyup anlamayı öğren.",
+lesson:`<h3>Metni nasıl anlarız?</h3>
+<p>Bir metni okurken kimlerin bulunduğunu, olayın nerede ve ne zaman geçtiğini buluruz. Metnin ana fikri, bize anlatmak istediği temel düşüncedir.</p>
+<div class="example"><b>Örnek:</b> Ece sabah çiçeğini suladı. Sonra okula gitti.<br>Ece önce çiçeğini sulamıştır.</div>`,
+questions:[
+["Ece önce ne yaptı?",["Okula gitti","Çiçeğini suladı","Oyun oynadı"],1],
+["Metindeki kişiyi bulalım.",["Ece","Ali","Mert"],0],
+["Bir metnin ana fikri nedir?",["Metnin rengi","Temel düşüncesi","Sayfa sayısı"],1]
+]
+},
+{
+title:"✏️ 2. Kelime ve Cümleler",
+description:"Kelimelerin anlamlarını ve düzgün cümle kurmayı öğren.",
+lesson:`<h3>Kelimeler ve cümleler</h3>
+<p>Kelimeler varlıkları, hareketleri ve duyguları anlatır. Bir düşünceyi anlatan anlamlı kelime dizisine cümle denir.</p>
+<div class="example"><b>Karışık kelimeler:</b> kitap / okuyorum / Ben<br><b>Doğru cümle:</b> Ben kitap okuyorum.</div>`,
+questions:[
+["Hangisi anlamlı bir cümledir?",["Bahçede güzel.","Çocuklar oynuyor.","Oynuyor güzel."],1],
+["'Mutlu' kelimesinin zıt anlamlısı nedir?",["Neşeli","Üzgün","Sevinçli"],1],
+["'Hızlı' kelimesinin eş anlamlısı hangisidir?",["Çabuk","Yavaş","Uzak"],0]
+]
+},
+{
+title:"🔤 3. Yazım Kuralları",
+description:"Büyük harfleri ve doğru yazılışları öğren.",
+lesson:`<h3>Büyük harflerin kullanımı</h3>
+<ul>
+<li>Cümleler büyük harfle başlar.</li>
+<li>Kişi adları büyük harfle başlar.</li>
+<li>Şehir ve ülke adları büyük harfle başlar.</li>
+</ul>
+<div class="example"><b>Doğru:</b> Ayşe Ankara'ya gitti.<br><b>Yanlış:</b> ayşe ankara'ya gitti.</div>`,
+questions:[
+["Hangisi doğru yazılmıştır?",["ali okula gitti.","Ali okula gitti.","Ali Okula gitti."],1],
+["Şehir adları nasıl başlar?",["Küçük harfle","Büyük harfle","Sayıyla"],1],
+["Cümlelerin ilk harfi nasıl yazılır?",["Büyük","Küçük","Rakam"],0]
+]
+},
+{
+title:"❗ 4. Noktalama İşaretleri",
+description:"Nokta, soru işareti ve ünlemi öğren.",
+lesson:`<h3>Noktalama işaretleri</h3>
+<ul>
+<li><b>Nokta (.):</b> Tamamlanmış cümlelerin sonuna konur.</li>
+<li><b>Soru işareti (?):</b> Soru cümlelerinin sonuna konur.</li>
+<li><b>Ünlem (!):</b> Sevinç ve şaşırma gibi duyguları anlatır.</li>
+<li><b>Virgül (,):</b> Bazı kelimeleri ayırır.</li>
+</ul>
+<div class="example">Bugün hava güzel.<br>Sen nasılsın?<br>Yaşasın!</div>`,
+questions:[
+["Soru cümlesinin sonuna ne konur?",["Nokta","Virgül","Soru işareti"],2],
+["'Bugün hava güzel' cümlesinin sonuna ne konur?",["Nokta","Soru işareti","Ünlem"],0],
+["Sevinç bildiren cümlede hangisi kullanılabilir?",["Virgül","Ünlem","Nokta"],1]
+]
+},
+{
+title:"🎵 5. Şiir ve Metinler",
+description:"Şiirleri, öyküleri ve bilgilendirici metinleri tanı.",
+lesson:`<h3>Metin türleri</h3>
+<ul>
+<li><b>Öykü:</b> Olayları anlatır.</li>
+<li><b>Şiir:</b> Duygu ve düşünceleri dizelerle anlatır.</li>
+<li><b>Bilgilendirici metin:</b> Bir konu hakkında bilgi verir.</li>
+</ul>
+<div class="example">Şiirde her satıra <b>dize</b> denir. Şiirler dizelerden oluşur.</div>`,
+questions:[
+["Şiirin her bir satırına ne denir?",["Başlık","Dize","Paragraf"],1],
+["Olayları anlatan metin türü hangisidir?",["Öykü","Şiir","Sözlük"],0],
+["Bilgilendirici metnin amacı nedir?",["Bilgi vermek","Şarkı söylemek","Oyun oynamak"],0]
+]
 }
-function check(button,correct){
-  const box=button.parentElement;
-  const feedback=box.querySelector('.feedback');
-  if(correct){
-    feedback.textContent='🎉 Doğru cevap! Harika iş çıkardın.';
-    feedback.style.color='#16834a';
-  }else{
-    feedback.textContent='Tekrar düşün ve yeniden dene. 😊';
-    feedback.style.color='#b45309';
-  }
+];
+
+let selectedTopic=0;
+let questionIndex=0;
+let score=0;
+let answered=false;
+
+function showScreen(id){
+["topicScreen","lessonScreen","testScreen","resultScreen"].forEach(x=>{
+document.getElementById(x).classList.add("hidden");
+});
+document.getElementById(id).classList.remove("hidden");
 }
+
+function createTopics(){
+const list=document.getElementById("topicList");
+topics.forEach((topic,i)=>{
+const button=document.createElement("button");
+button.className="topicButton";
+button.textContent=topic.title+" — "+topic.description;
+button.onclick=()=>openTopic(i);
+list.appendChild(button);
+});
+}
+
+function openTopic(i){
+selectedTopic=i;
+document.getElementById("lessonTitle").textContent=topics[i].title;
+document.getElementById("lessonContent").innerHTML=topics[i].lesson;
+showScreen("lessonScreen");
+}
+
+function startTest(){
+questionIndex=0;
+score=0;
+answered=false;
+document.getElementById("testTitle").textContent=topics[selectedTopic].title+" Testi";
+showScreen("testScreen");
+showQuestion();
+}
+
+function showQuestion(){
+const q=topics[selectedTopic].questions[questionIndex];
+document.getElementById("progress").textContent=
+"Soru "+(questionIndex+1)+" / 3";
+document.getElementById("questionText").textContent=q[0];
+document.getElementById("feedback").textContent="";
+const area=document.getElementById("answers");
+area.innerHTML="";
+answered=false;
+
+q[1].forEach((answer,i)=>{
+const button=document.createElement("button");
+button.className="answer";
+button.textContent=String.fromCharCode(65+i)+") "+answer;
+button.onclick=()=>checkAnswer(i);
+area.appendChild(button);
+});
+}
+
+function checkAnswer(choice){
+if(answered)return;
+answered=true;
+
+const q=topics[selectedTopic].questions[questionIndex];
+const buttons=document.querySelectorAll(".answer");
+const feedback=document.getElementById("feedback");
+
+if(choice===q[2]){
+score++;
+feedback.textContent="🎉 Doğru cevap! Harikasın!";
+feedback.style.color="green";
+}else{
+feedback.textContent="😊 Bu sorunun doğru cevabı: "+q[1][q[2]];
+feedback.style.color="#b45309";
+}
+
+buttons.forEach(b=>b.disabled=true);
+
+const next=document.createElement("button");
+next.textContent=questionIndex===2?"Sonucu Gör":"Sonraki Soru →";
+next.onclick=()=>{
+questionIndex++;
+if(questionIndex<3){
+showQuestion();
+}else{
+showResult();
+}
+};
+document.getElementById("answers").appendChild(next);
+}
+
+function showResult(){
+showScreen("resultScreen");
+document.getElementById("resultText").textContent=
+"3 sorudan "+score+" doğru yaptın!";
+let message="Biraz daha çalışarak daha iyi yapabilirsin. 💪";
+if(score===3)message="Mükemmel! Bütün soruları doğru yaptın! 🏆";
+else if(score===2)message="Çok güzel! Bir soruyu daha doğru yapabilirdin. ⭐";
+document.getElementById("resultMessage").textContent=message;
+}
+
+function showTopics(){
+showScreen("topicScreen");
+}
+
+createTopics();
 </script>
 </body>
 </html>
